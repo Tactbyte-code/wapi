@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Webhook Lead Capture Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 min-h-screen text-slate-100 p-4 md:p-8 flex items-center justify-center">
+
+  <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-10 shadow-2xl">
+    
+    <!-- Left: Demo Info -->
+    <div class="flex flex-col justify-between space-y-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-4 border border-emerald-500/30">
+          <i class="fa-solid fa-bolt"></i> Live Webhook Integration
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-white leading-tight">
+          Supercharge Your Business With <span class="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">WhatsApp Automation</span>
+        </h1>
+        <p class="text-slate-300 mt-4 text-sm md:text-base leading-relaxed">
+          Test live form submission! Jab aap ye form submit karenge, tab ye lead turant aapke <strong>Profiterasoft CRM</strong> me shoot hogi aur auto WhatsApp notification trigger hoga.
+        </p>
+      </div>
+
+      <div class="space-y-3 bg-black/30 p-4 rounded-2xl border border-white/5 text-xs text-slate-400">
+        <div class="flex items-center gap-2 text-slate-200 font-semibold">
+          <i class="fa-solid fa-link text-emerald-400"></i> Connected Webhook URL:
+        </div>
+        <code class="text-emerald-400 text-[11px] break-all block bg-black/40 p-2 rounded-lg">
+          https://api.profiterasoft.com/api/ecommerce-webhook/trigger/lp46svp49kiiousldv3wtmmwtgwc8e
+        </code>
+      </div>
+    </div>
+
+    <!-- Right: Lead Capture Form -->
+    <div class="bg-slate-900/80 border border-white/10 p-6 md:p-8 rounded-2xl shadow-xl flex flex-col justify-center">
+      <h2 class="text-xl font-bold text-white mb-2">Book Free Consultation</h2>
+      <p class="text-slate-400 text-xs mb-6">Fill in details below to test the instant WhatsApp alert trigger.</p>
+
+      <form id="leadForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Full Name *</label>
+          <div class="relative">
+            <i class="fa-regular fa-user absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+            <input type="text" id="name" required placeholder="e.g. Rahul Sharma"
+              class="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">WhatsApp Number (with Country Code) *</label>
+          <div class="relative">
+            <i class="fa-brands fa-whatsapp absolute left-3.5 top-3 text-emerald-400 text-sm"></i>
+            <input type="tel" id="phone" required placeholder="e.g. 919876543210"
+              class="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors">
+          </div>
+          <span class="text-[10px] text-slate-500 mt-1 block">Enter 10-12 digits with 91 (e.g. 919876543210)</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+          <div class="relative">
+            <i class="fa-regular fa-envelope absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+            <input type="email" id="email" placeholder="e.g. rahul@example.com"
+              class="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Message / Requirement</label>
+          <div class="relative">
+            <i class="fa-regular fa-comment-dots absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+            <textarea id="message" rows="2" placeholder="e.g. Interested in CRM Demo"
+              class="w-full bg-slate-800/80 border border-slate-700 rounded-xl pl-10 pr-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn"
+          class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl transition-all duration-200 shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 text-sm">
+          <span>Submit & Shoot Webhook</span>
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+
+      <!-- Alert Box -->
+      <div id="statusBox" class="hidden mt-4 p-3.5 rounded-xl text-xs font-medium border"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const WEBHOOK_URL = 'https://api.profiterasoft.com/api/ecommerce-webhook/trigger/lp46svp49kiiousldv3wtmmwtgwc8e';
+
+    const form = document.getElementById('leadForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      let phone = document.getElementById('phone').value.trim().replace(/[^0-9]/g, '');
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!phone) {
+        showStatus('Please enter a valid phone number', false);
+        return;
+      }
+
+      // Add 91 if 10 digits entered without country code
+      if (phone.length === 10) {
+        phone = '91' + phone;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
+      statusBox.classList.add('hidden');
+
+      const payload = {
+        name: name,
+        phone: phone,
+        email: email || undefined,
+        message: message || undefined
+      };
+
+      try {
+        const response = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success !== false) {
+          showStatus('✅ Webhook triggered successfully! Lead sent to Profiterasoft CRM.', true);
+          form.reset();
+        } else {
+          showStatus('⚠️ Webhook received with notice: ' + (data.message || data.error || 'Check logs'), true);
+        }
+      } catch (err) {
+        showStatus('❌ Failed to send webhook: ' + err.message, false);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Submit & Shoot Webhook</span> <i class="fa-solid fa-paper-plane text-xs"></i>';
+      }
+    });
+
+    function showStatus(msg, isSuccess) {
+      statusBox.textContent = msg;
+      statusBox.className = 'mt-4 p-3.5 rounded-xl text-xs font-medium border ' + 
+        (isSuccess ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-red-500/10 border-red-500/30 text-red-400');
+      statusBox.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

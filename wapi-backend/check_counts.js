@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+import './models/index.js';
+await mongoose.connect('mongodb://localhost:27017/wapi');
+const Contact = mongoose.model('Contact');
+const User = mongoose.model('User');
+console.log('Total contacts:', await Contact.countDocuments());
+console.log('Total users:', await User.countDocuments());
+const someContacts = await Contact.find().limit(5).lean();
+console.log('Sample contacts:', someContacts.map(c => ({ _id: c._id, name: c.name, phone: c.phone_number, user_id: c.user_id, created_by: c.created_by })));
+const someUsers = await User.find().limit(5).lean();
+console.log('Sample users:', someUsers.map(u => ({ _id: u._id, name: u.name, email: u.email, role: u.role })));
+process.exit(0);
