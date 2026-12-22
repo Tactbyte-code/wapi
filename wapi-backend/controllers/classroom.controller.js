@@ -882,7 +882,7 @@ CRITICAL GUIDELINES FOR YOUR RESPONSE:
    - If they ask for clarification or report an issue, give the exact solution.
 3. Keep answers directly helpful, encouraging, and actionable. Never repeat a generic canned template.`;
 
-    let geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GCP_API_KEY;;
+    let geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GCP_API_KEY;
     const openaiApiKey = process.env.OPENAI_API_KEY || '';
 
     if (!geminiApiKey) {
