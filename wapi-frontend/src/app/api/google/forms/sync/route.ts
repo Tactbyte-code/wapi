@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api"}/google/forms/sync`;
+    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5001/api"}/google/forms/sync`;
 
     const response = await fetch(apiUrl, {
       method: "POST",

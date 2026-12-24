@@ -15,7 +15,7 @@ export async function GET(req: NextRequest, { params }: Props) {
     }
 
     const { id } = await params;
-    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api"}/google/forms/${id}`;
+    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5001/api"}/google/forms/${id}`;
 
     const response = await fetch(apiUrl, {
       method: "GET",
@@ -43,7 +43,7 @@ export async function DELETE(req: NextRequest, { params }: Props) {
     const { searchParams } = new URL(req.url);
     const deleteFrom = searchParams.get("delete_from") || "platform";
 
-    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api"}/google/forms/${id}?delete_from=${deleteFrom}`;
+    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5001/api"}/google/forms/${id}?delete_from=${deleteFrom}`;
 
     const response = await fetch(apiUrl, {
       method: "DELETE",
@@ -69,7 +69,7 @@ export async function PUT(req: NextRequest, { params }: Props) {
 
     const { id } = await params;
     const body = await req.json();
-    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api"}/google/forms/${id}`;
+    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5001/api"}/google/forms/${id}`;
 
     const response = await fetch(apiUrl, {
       method: "PUT",

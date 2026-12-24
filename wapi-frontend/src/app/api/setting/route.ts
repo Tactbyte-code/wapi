@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { authoption } from "../auth/[...nextauth]/authOption";
 import { headers } from "next/headers";
 
-const BACKEND_API_URL = "http://127.0.0.1:5000/api";
+const BACKEND_API_URL = "http://127.0.0.1:5001/api";
 
 export async function GET() {
   try {

@@ -1,4 +1,4 @@
-const PUBLIC_API_URL = "http://127.0.0.1:5000/api";
+const PUBLIC_API_URL = "http://127.0.0.1:5001/api";
 import { NextResponse } from "next/server";
 
 export async function GET() {

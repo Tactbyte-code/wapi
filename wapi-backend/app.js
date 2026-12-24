@@ -42,9 +42,16 @@ app.use((req, res, next) => {
   return sessionMiddleware(req, res, next);
 });
 
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || "https://wazlly.com,https://admin.wazlly.com")
+  .split(",")
+  .map((origin) => origin.trim());
+
 app.use(
   cors({
-    origin: true,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );
@@ -82,15 +89,10 @@ app.use("/webhook/facebook/leadgen", facebookLeadRoutes);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-app.use('/install', express.static(path.join(__dirname, 'public/install')));
+app.use("/install", (_req, res) => res.status(404).json({ message: "Not found" }));
 
 app.use('/api', denyMutationInDemo);
 
-import { initializeInstaller, createInstallationMiddleware } from './lib/install.js';
-
-await initializeInstaller(app);
-
-app.use(createInstallationMiddleware());
 
 import webhookRoutes from "./routes/webhook.routes.js";
 app.use("/api/webhook", webhookRoutes);

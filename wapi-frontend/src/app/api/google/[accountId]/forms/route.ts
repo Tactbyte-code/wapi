@@ -18,7 +18,7 @@ export async function GET(req: NextRequest, { params }: Props) {
     const { searchParams } = new URL(req.url);
     const search = searchParams.get("search") || "";
     
-    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api"}/google/${accountId}/forms?search=${encodeURIComponent(search)}`;
+    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5001/api"}/google/${accountId}/forms?search=${encodeURIComponent(search)}`;
 
     const response = await fetch(apiUrl, {
       method: "GET",

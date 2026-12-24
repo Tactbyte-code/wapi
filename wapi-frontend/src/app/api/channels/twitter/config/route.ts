@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-const PUBLIC_API_URL = "http://127.0.0.1:5000/api";
+const PUBLIC_API_URL = "http://127.0.0.1:5001/api";
 
 // Public route — no auth required. Reads Twitter client_id from admin Settings.
 export async function GET(_request: NextRequest) {

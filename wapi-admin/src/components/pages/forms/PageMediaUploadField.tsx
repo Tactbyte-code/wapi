@@ -47,7 +47,7 @@ export function PageMediaUploadField({ label, value, onChange }: PageMediaUpload
     if (path.startsWith("http://") || path.startsWith("https://")) {
       return path;
     }
-    const storageUrl = process.env.NEXT_PUBLIC_STORAGE_URL || "http://localhost:5000";
+    const storageUrl = process.env.NEXT_PUBLIC_STORAGE_URL || "http://localhost:5001";
     return `${storageUrl}${path.startsWith("/") ? "" : "/"}${path}`;
   };
 

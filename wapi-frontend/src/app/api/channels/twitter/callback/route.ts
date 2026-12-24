@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-const PUBLIC_API_URL = "http://127.0.0.1:5000/api";
+const PUBLIC_API_URL = "http://127.0.0.1:5001/api";
 
 // Public callback route — Twitter redirects here after user authorizes.
 // Proxies to the backend which returns the HTML popup bridge page.

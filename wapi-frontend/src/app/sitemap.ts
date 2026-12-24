@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const domain = (process.env.NEXTAUTH_URL || 'http://localhost:3000').replace(/\/$/, '');

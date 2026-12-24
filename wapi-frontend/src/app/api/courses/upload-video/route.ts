@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth";
 import { authoption } from "@/src/app/api/auth/[...nextauth]/authOption";
 import { NextRequest, NextResponse } from "next/server";
 
-const PUBLIC_API_URL = "http://127.0.0.1:5000/api";
+const PUBLIC_API_URL = "http://127.0.0.1:5001/api";
 
 export async function POST(request: NextRequest) {
   try {

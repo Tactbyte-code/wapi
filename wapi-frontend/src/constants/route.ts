@@ -100,7 +100,7 @@ export const ROUTES = {
 };
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api";
-export const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api";
+export const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5001/api";
 
 export const ImagePath: string = "/assets/images";
 export const ImageBaseUrl = process.env.NEXT_PUBLIC_STORAGE_URL;
