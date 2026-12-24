@@ -33,10 +33,17 @@ const nextConfig: NextConfig = {
   reactStrictMode: false,
   typescript: { ignoreBuildErrors: true },
   env: {
-    NEXT_PUBLIC_API_URL: "http://127.0.0.1:5000/api",
-    NEXT_PUBLIC_API_BASE_URL: (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/api",
-    NEXT_PUBLIC_STORAGE_URL: "https://api.profiterasoft.com",
-    NEXT_PUBLIC_ADMIN_URL: "https://your-admin-domain",
+    NEXT_PUBLIC_API_URL:
+      process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5001/api",
+    NEXT_PUBLIC_API_BASE_URL:
+      process.env.NEXT_PUBLIC_API_BASE_URL ||
+      (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/api",
+    NEXT_PUBLIC_STORAGE_URL:
+      process.env.NEXT_PUBLIC_STORAGE_URL || "http://127.0.0.1:5001",
+    NEXT_PUBLIC_ADMIN_URL:
+      process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:3001",
+    NEXT_PUBLIC_SOCKET_URL:
+      process.env.NEXT_PUBLIC_SOCKET_URL || "http://127.0.0.1:5001",
   },
   images: {
     remotePatterns: [

@@ -1,6 +1,17 @@
-import pkg from '@roamhq/wrtc';
-const { RTCPeerConnection } = pkg;
-const { RTCAudioSource, RTCAudioSink } = pkg.nonstandard;
+let pkg = null;
+let RTCPeerConnection = null;
+let RTCAudioSource = null;
+let RTCAudioSink = null;
+
+try {
+    const module = await import('@roamhq/wrtc');
+    pkg = module.default || module;
+    ({ RTCPeerConnection } = pkg);
+    ({ RTCAudioSource, RTCAudioSink } = pkg.nonstandard);
+    console.log('[WebRTC] Native module loaded');
+} catch (error) {
+    console.warn('[WebRTC] Voice calling disabled:', error.message);
+}
 import { EventEmitter } from 'events';
 import fs from 'fs';
 import path from 'path';
@@ -28,6 +39,9 @@ class WebRTCManager extends EventEmitter {
     }
 
     async answerCall(waCallId, phoneNumberId, sdpOffer, agent, contact, callLog) {
+        if (!RTCPeerConnection || !RTCAudioSource || !RTCAudioSink) {
+            throw new Error('WhatsApp voice calling is unavailable: native WebRTC is not supported on this server.');
+        }
         if (this.connections.has(waCallId)) {
             console.warn(`[WebRTC] answerCall called for ${waCallId} but connection already exists — skipping duplicate.`);
             return this.connections.get(waCallId)._lastSdpAnswer || '';
@@ -506,6 +520,9 @@ class WebRTCManager extends EventEmitter {
 
 
     async connectOutboundCall(waCallId, sdpAnswer, agent, contact, callLog) {
+        if (!RTCPeerConnection || !RTCAudioSource || !RTCAudioSink) {
+            throw new Error('WhatsApp voice calling is unavailable: native WebRTC is not supported on this server.');
+        }
         const outboundConn = this.outboundConnections.get(waCallId);
         if (!outboundConn) {
             console.error(`[WebRTC] No outbound connection found for ${waCallId}`);

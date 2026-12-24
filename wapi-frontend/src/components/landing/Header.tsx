@@ -133,10 +133,10 @@ const Header = ({ isColor }: { isColor?: boolean }) => {
           <Images
             src={logoUrl}
             alt={`${app_name || t("app_name")} logo`}
-            width={150}
-            height={60}
+            width={200}
+            height={80}
             unoptimized
-            className="h-20 object-contain"
+            className="h-15 object-contain"
           />
         </Link>
 

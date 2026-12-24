@@ -65,7 +65,13 @@ const httpServer = createServer(app);
 
 const io = new Server(httpServer, {
   cors: {
-    origin: (origin, callback) => callback(null, true),
+    origin: (origin, callback) => {
+      const allowedOrigins = (process.env.ALLOWED_ORIGINS || "https://wazlly.com,https://admin.wazlly.com")
+        .split(",")
+        .map((value) => value.trim());
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error("Not allowed by CORS"));
+    },
     methods: ['GET', 'POST'],
     credentials: true,
   },
@@ -88,18 +94,38 @@ io.on('connection', (socket) => {
   });
 });
 
+console.log('[BOOT] Static imports completed');
+
 (async () => {
   try {
+    console.log('[BOOT] MongoDB connection: BEGIN');
     await connectDB();
+    console.log('[BOOT] MongoDB connection: DONE');
+    console.log('[BOOT] Stripe settings: BEGIN');
     await loadStripeKeysFromSettings();
+    console.log('[BOOT] Stripe settings: DONE');
+    console.log('[BOOT] Razorpay settings: BEGIN');
     await loadRazorpayKeysFromSettings();
+    console.log('[BOOT] Razorpay settings: DONE');
+    console.log('[BOOT] Settings migration: BEGIN');
     await fixSettingsData();
+    console.log('[BOOT] Settings migration: DONE');
+    console.log('[BOOT] Platform migration: BEGIN');
     await fixPlatformData();
+    console.log('[BOOT] Platform migration: DONE');
+    console.log('[BOOT] Status cron: BEGIN');
     await statusCronService();
+    console.log('[BOOT] Status cron: DONE');
+    console.log('[BOOT] Trial period cron: BEGIN');
     await trialPeriodCronService();
+    console.log('[BOOT] Trial period cron: DONE');
+    console.log('[BOOT] Snooze cron: BEGIN');
     await snoozeCronService(app);
+    console.log('[BOOT] Snooze cron: DONE');
     // await twitterPollCronService(app); // DISABLED: Twitter not working
+    console.log('[BOOT] Email template initialization: BEGIN');
     await EmailTemplateService.init();
+    console.log('[BOOT] Email template initialization: DONE');
 
 
     import('./services/whatsapp/unified-whatsapp.service.js').then(module => {

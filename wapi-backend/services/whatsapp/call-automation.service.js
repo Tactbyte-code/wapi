@@ -1,5 +1,13 @@
 import { WhatsappCallAgent, WhatsappCallLog, WhatsappCallSetting, Contact, AIModel, WhatsappPhoneNumber } from '../../models/index.js';
-import wrtcPkg from '@roamhq/wrtc';
+let wrtcPkg = null;
+
+try {
+    const wrtcModule = await import('@roamhq/wrtc');
+    wrtcPkg = wrtcModule.default || wrtcModule;
+    console.log('[CallAutomation] WebRTC module loaded');
+} catch (error) {
+    console.warn('[CallAutomation] Voice calling disabled:', error.message);
+}
 import axios from 'axios';
 import fs from 'fs';
 import path from 'path';
@@ -1217,6 +1225,10 @@ async executeFunctionWithCollectedParams(functionDef, params, callLog) {
             }
 
             const accessToken = phone.waba_id.access_token;
+
+            if (!wrtcPkg) {
+                throw new Error('WhatsApp voice calling is unavailable: native WebRTC is not supported on this server.');
+            }
 
             const wrtc = wrtcPkg;
             const pc = new wrtc.RTCPeerConnection({
