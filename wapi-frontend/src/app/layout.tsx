@@ -38,22 +38,36 @@ const geistSans = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Profitera Soft | WhatsApp Marketing & Automation Platform",
-    template: "%s | Profitera Soft",
+    default: "Wazlly | WhatsApp Marketing & Automation Platform",
+    template: "%s | Wazlly",
   },
-  description: "All-in-One WhatsApp Marketing & Automation Platform with CRM, Campaigns, Live Chat, Lead Generation, Business API SaaS Platform",
+  description:
+    "All-in-One WhatsApp Marketing & Automation Platform with CRM, Campaigns, Live Chat, Lead Generation, Business API SaaS Platform",
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const session = await getServerSession(authoption);
 
   return (
     <html lang="en" className="h-full" suppressHydrationWarning>
       <head>
-        <link rel="manifest" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/manifest.json`} />
-        <link rel="apple-touch-icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/logos/app.png`} />
+        <link
+          rel="manifest"
+          href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/manifest.json`}
+        />
+        <link
+          rel="apple-touch-icon"
+          href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/logos/app.png`}
+        />
       </head>
-      <body className={`${geistSans.variable} antialiased h-full custom-scrollbar`} suppressHydrationWarning>
+      <body
+        className={`${geistSans.variable} antialiased h-full custom-scrollbar`}
+        suppressHydrationWarning
+      >
         <ThemeProvider>
           <TooltipProvider>
             <ReduxProvider>
@@ -78,13 +92,18 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   </SocketProvider>
                 </I18nProvider>
               </SessionWrapper>
-               <ImagePreviewModal />
+              <ImagePreviewModal />
               <CookieConsent />
               <FloatingWidget />
             </ReduxProvider>
-            <Toaster position="top-center" theme="dark" richColors closeButton />
+            <Toaster
+              position="top-center"
+              theme="dark"
+              richColors
+              closeButton
+            />
             <ToastManager />
-            <NextTopLoader color="primary" showSpinner={false}/>
+            <NextTopLoader color="primary" showSpinner={false} />
             {/* <div data-id="69aa78266d6db6e00a12ed3a" id="vf_root_" />
             <Script src="http://localhost:5001/uploads/widget.js" strategy="afterInteractive" /> */}
           </TooltipProvider>

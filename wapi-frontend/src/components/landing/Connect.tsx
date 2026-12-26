@@ -82,7 +82,8 @@ const Connect: React.FC<ConnectProps> = ({ data }) => {
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Phone</p>
-                    <p className="text-md font-medium text-slate-900">{data.phone_no}</p>
+                    <p className="text-md font-medium text-slate-900">+91 7002374902</p>
+                    {/* <p className="text-md font-medium text-slate-900">{data.phone_no}</p> */}
                   </div>
                 </div>
               )}
@@ -94,7 +95,8 @@ const Connect: React.FC<ConnectProps> = ({ data }) => {
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Email</p>
-                    <p className="text-md font-medium text-slate-900">{data.email}</p>
+                    <p className="text-md font-medium text-slate-900">wazlly@support.com</p>
+                    {/* <p className="text-md font-medium text-slate-900">{data.email}</p> */}
                   </div>
                 </div>
               )}
