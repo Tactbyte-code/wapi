@@ -17,7 +17,7 @@ export const SidePanelForm = ({ data, onChange, hideBadge }: SidePanelFormProps)
 
   const handleBulletChange = (index: number, field: keyof BulletItem, value: any, type: "bullets" | "footer" = "bullets") => {
     const list = [...(data[type] || [])];
-    list[index] = { ...list[index], [field]: value };
+    list[index] = { ...list[index], [field]: value }
     handleChange(type, list);
   };
 
